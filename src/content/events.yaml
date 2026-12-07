@@ -11,6 +11,19 @@
 #   anglais, location. Sans elle, le site anglais affiche les textes français.
 
 # --- Événements EPFL / UNIL ---
+- id: chalets-avent-epfl-2026
+  title: Chalets de l’Avent de l’EPFL
+  date: 2026-12-01
+  location: EPFL
+  campus: EPFL
+  category: epfl-unil
+  image: ../assets/events/chalets-avent-epfl-2026.jpg
+  fit: cover
+  permalink: https://www.instagram.com/p/DgdnbFgjXuk/
+  alt: Trois membres de l’association souriants derrière le comptoir d’un chalet en bois décoré de guirlandes de Noël, avec un grand drapeau algérien et des menus de spécialités algériennes affichés sur la façade.
+  en:
+    title: EPFL Advent chalets
+    alt: Three association members smiling behind the counter of a wooden chalet decorated with Christmas garlands, with a large Algerian flag and menus of Algerian specialities pinned to the front.
 - id: semaine-associations-2025
   title: Semaine des associations 2025
   date: 2025-09-01
@@ -143,6 +156,19 @@
     alt: "“APML x DZAIR Game Apéro” poster illustrated with playing cards, dice, tokens and a football."
 
 # --- Célébrations & Sorties ---
+- id: randonnee-lauenensee-2026
+  title: Randonnée au Lauenensee
+  date: 2026-11-01
+  location: Lauenensee, Berne
+  campus: Hors campus
+  category: celebrations
+  image: ../assets/events/randonnee-lauenensee-2026.jpg
+  fit: cover
+  permalink: https://www.instagram.com/p/DgGG8BHjWke/
+  alt: Une vingtaine d’étudiants en doudounes et bonnets posant dans une prairie enneigée, devant une forêt de sapins dans la brume.
+  en:
+    title: Hike to Lauenensee
+    alt: About twenty students in puffer jackets and beanies posing in a snowy meadow, in front of a misty fir forest.
 - id: randonnee-lac-de-taney-2026
   title: Randonnée au lac de Taney
   date: 2026-05-01
