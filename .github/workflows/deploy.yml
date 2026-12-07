@@ -105,7 +105,9 @@ jobs:
   e2e:
     name: E2E (${{ matrix.project }})
     needs: build
-    runs-on: ubuntu-latest
+    # Playwright's WebKit hangs on view transitions on ubuntu-26.04
+    # (ubuntu-latest since late Nov 2026). Move up once Playwright supports it.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -135,7 +137,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ matrix.browser }}-${{ steps.playwright.outputs.version }}
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-24.04-${{ matrix.browser }}-${{ steps.playwright.outputs.version }}
       - name: Install Playwright browser
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps ${{ matrix.browser }}
