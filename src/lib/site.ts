@@ -3,7 +3,7 @@ import { INTL_LOCALE, LANGS, type Lang } from "../i18n/routes";
 export const SITE = {
   name: "DZAÏR",
   legalName: "DZAIR – Association des étudiants algériens en Suisse",
-  email: "dzairassociation@epfl.ch",
+  email: "personnel.dzair@epfl.ch",
   instagram: "https://www.instagram.com/dzair_suisse/",
   linkedin: "https://www.linkedin.com/company/dzair-ch/",
   joinForm:
