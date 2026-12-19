@@ -245,6 +245,12 @@ test.describe("Navigation", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Page introuvable",
     );
+    // No /en/404/ page exists: the switcher must lead to the English home.
+    const switchers = page.locator('a[data-lang-switch="en"]');
+    await expect(switchers.first()).toBeAttached();
+    for (const link of await switchers.all()) {
+      await expect(link).toHaveAttribute("href", /\/en\/$/);
+    }
   });
 });
 

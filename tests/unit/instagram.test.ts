@@ -42,6 +42,14 @@ describe("monthDate", () => {
     );
     expect(monthDate("", "2024-12-31")).toBe("2024-12-01");
   });
+
+  it("ignores an impossible month or year", () => {
+    const post = "2026-03-14T18:00:00+0000";
+    expect(monthDate("2026-13-01", post)).toBe("2026-03-01");
+    expect(monthDate("2026-00", post)).toBe("2026-03-01");
+    expect(monthDate("1999-05", post)).toBe("2026-03-01");
+    expect(monthDate("2999-05", post)).toBe("2026-03-01");
+  });
 });
 
 describe("imageUrlOf", () => {

@@ -61,8 +61,19 @@ export function slugify(text: string): string {
 
 /** Normalise to the first day of the month (only month + year are shown). */
 export function monthDate(raw: string, fallback: string): string {
-  const m = /^(\d{4})-(\d{2})/.exec(raw) ?? /^(\d{4})-(\d{2})/.exec(fallback);
-  return m ? `${m[1]}-${m[2]}-01` : fallback.slice(0, 7) + "-01";
+  // A wrong month (e.g. "2026-13") would break the site build: only accept a
+  // real month in a sane year, otherwise use the post date.
+  const valid = (text: string): string | undefined => {
+    const m = /^(\d{4})-(\d{2})/.exec(text);
+    if (!m) return undefined;
+    const year = Number(m[1]);
+    const month = Number(m[2]);
+    const maxYear = new Date().getUTCFullYear() + 1;
+    return year >= 2015 && year <= maxYear && month >= 1 && month <= 12
+      ? `${m[1]}-${m[2]}-01`
+      : undefined;
+  };
+  return valid(raw) ?? valid(fallback) ?? fallback.slice(0, 7) + "-01";
 }
 
 export async function readYamlList<T>(file: string): Promise<T[]> {

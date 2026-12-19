@@ -127,13 +127,13 @@ const home = localizedPath("", lang);
   </div>
 
   <div class="border-line border-t">
-    <p class="container-page text-muted flex flex-wrap gap-x-3 gap-y-1 py-5 text-xs">
+    <p class="container-page text-muted flex flex-col gap-y-1 py-5 text-xs lg:flex-row lg:flex-wrap lg:gap-x-3">
       <span>{t.footer.copyright}</span>
-      <span aria-hidden="true" class="opacity-50">
+      <span aria-hidden="true" class="hidden opacity-50 lg:inline">
         |
       </span>
       <span>{t.site.recognised}</span>
-      <span aria-hidden="true" class="opacity-50">
+      <span aria-hidden="true" class="hidden opacity-50 lg:inline">
         |
       </span>
       <span>{t.footer.nonProfit}</span>

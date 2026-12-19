@@ -37,7 +37,7 @@ function isCurrent(link: (typeof links)[number]): boolean {
   <div class="container-page flex h-[4.5rem] items-center justify-between gap-4">
     <a
       href={url(home)}
-      class="logo-link flex items-center rounded-xl px-1.5 py-1"
+      class="logo-link flex items-center rounded-xl px-1.5 py-0.5"
       aria-label={t.nav.logo}
       transition:name="site-logo"
     >
@@ -47,7 +47,7 @@ function isCurrent(link: (typeof links)[number]): boolean {
         width={140}
         densities={[1, 2]}
         loading="eager"
-        class="h-auto w-[7.5rem] sm:w-[8.75rem]"
+        class="h-auto w-[7.5rem] sm:w-[8rem]"
       />
     </a>
 
