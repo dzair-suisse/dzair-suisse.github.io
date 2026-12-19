@@ -20,7 +20,10 @@ interface Props {
 }
 
 const { lang, class: className } = Astro.props;
-const current = stripBase(Astro.url.pathname);
+// GitHub Pages serves the 404 page for every missing URL; /404/ and /en/404/
+// do not exist, so from there offer the home page in each language.
+const stripped = stripBase(Astro.url.pathname);
+const current = /^\/?404$/.test(stripped) ? "/" : stripped;
 const links = LANGS.map((l) => ({
   lang: l,
   href: url(localizedPath(current, l)),
