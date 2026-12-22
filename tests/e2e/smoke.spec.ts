@@ -680,6 +680,9 @@ test("la galerie d'un événement s'ouvre dans la lightbox", async ({ page }) =>
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(triggers.first()).toBeFocused();
+  // Fresh page: Playwright's Firefox crashes every time when axe runs right
+  // after stepping through the lightbox (normal browsing does not crash it).
+  await page.reload();
   await expectNoSeriousA11yViolations(page);
   expect(errors).toEqual([]);
 
