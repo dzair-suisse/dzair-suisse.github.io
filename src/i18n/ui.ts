@@ -123,6 +123,7 @@ const fr = {
       one: "{n} événement affiché",
       other: "{n} événements affichés",
     },
+    photoCount: (n: number): string => `${n} photos`,
     enlarge: (title: string): string => `Agrandir la photo « ${title} » :`,
   },
   event: {
@@ -130,6 +131,7 @@ const fr = {
     date: "Date",
     place: "Lieu",
     campus: "Campus",
+    gallery: "En images",
     description: (title: string, when: string, location: string): string =>
       `${title} (${when}, ${location}) : un événement de DZAÏR, l’association des étudiants algériens en Suisse.`,
     instagram: "Voir la publication sur Instagram",
@@ -152,6 +154,7 @@ const fr = {
     celebrations: "Célébrations & Sorties",
   } satisfies Record<Category, string>,
   lightbox: {
+    label: "Photo agrandie",
     previous: "Photo précédente",
     next: "Photo suivante",
     close: "Fermer",
@@ -164,8 +167,8 @@ const fr = {
     instagram: "Instagram de DZAÏR (nouvel onglet)",
     linkedin: "LinkedIn de DZAÏR (nouvel onglet)",
     email: (email: string): string => `Écrire à ${email}`,
-    copyright:
-      "© 2025–2026 DZAÏR – Association des étudiants algériens en Suisse.",
+    copyright: (year: number): string =>
+      `© 2025–${year} DZAÏR – Association des étudiants algériens en Suisse.`,
     nonProfit: "Site associatif sans but lucratif.",
   },
   notFound: {
@@ -288,6 +291,7 @@ const en: UIStrings = {
       one: "{n} event shown",
       other: "{n} events shown",
     },
+    photoCount: (n) => `${n} photos`,
     enlarge: (title) => `Enlarge photo “${title}”:`,
   },
   event: {
@@ -295,6 +299,7 @@ const en: UIStrings = {
     date: "Date",
     place: "Place",
     campus: "Campus",
+    gallery: "In pictures",
     description: (title, when, location) =>
       `${title} (${when}, ${location}): an event by DZAÏR, the association of Algerian students in Switzerland.`,
     instagram: "See the post on Instagram",
@@ -317,6 +322,7 @@ const en: UIStrings = {
     celebrations: "Celebrations & outings",
   },
   lightbox: {
+    label: "Enlarged photo",
     previous: "Previous photo",
     next: "Next photo",
     close: "Close",
@@ -329,8 +335,8 @@ const en: UIStrings = {
     instagram: "DZAÏR on Instagram (opens in a new tab)",
     linkedin: "DZAÏR on LinkedIn (opens in a new tab)",
     email: (email) => `Email ${email}`,
-    copyright:
-      "© 2025–2026 DZAÏR – Association of Algerian Students in Switzerland.",
+    copyright: (year) =>
+      `© 2025–${year} DZAÏR – Association of Algerian Students in Switzerland.`,
     nonProfit: "Non-profit student association website.",
   },
   notFound: {

@@ -12,7 +12,8 @@ const t = useTranslations(Astro.props.lang);
 <dialog
   id="lightbox"
   class="lightbox m-auto"
-  aria-labelledby="lightbox-caption"
+  aria-label={t.lightbox.label}
+  aria-describedby="lightbox-caption"
 >
   <figure class="relative m-0">
     <!-- Empty placeholder until a photo is opened (valid HTML needs a src). -->

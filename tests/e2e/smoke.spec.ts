@@ -650,6 +650,47 @@ test.describe("Pages des événements", () => {
   });
 });
 
+test("la galerie d'un événement s'ouvre dans la lightbox", async ({ page }) => {
+  const event = (
+    YAML.parse(readFileSync("src/content/events.yaml", "utf8")) as {
+      id: string;
+      photos?: { alt: string; en: { alt: string } }[];
+    }[]
+  ).find((e) => e.photos?.length);
+  test.skip(!event, "no event with a gallery");
+  const photos = event!.photos!;
+  const errors = trackErrors(page);
+
+  await page.goto(`${BASE}evenements/${event!.id}/`);
+  const gallery = page.getByRole("region", { name: "En images" });
+  await expect(gallery.getByRole("listitem")).toHaveCount(photos.length);
+
+  const triggers = gallery.locator("a[data-lightbox]");
+  await triggers.last().click();
+  const dialog = page.getByRole("dialog", { name: "Photo agrandie" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("img")).toHaveAttribute(
+    "alt",
+    photos.at(-1)!.alt,
+  );
+  // « Suivante » wraps round to the main photo, then to the first of the gallery.
+  await dialog.getByRole("button", { name: "Photo suivante" }).click();
+  await dialog.getByRole("button", { name: "Photo suivante" }).click();
+  await expect(dialog.locator("img")).toHaveAttribute("alt", photos[0]!.alt);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(triggers.first()).toBeFocused();
+  await expectNoSeriousA11yViolations(page);
+  expect(errors).toEqual([]);
+
+  await page.goto(`${BASE}en/events/${event!.id}/`);
+  await expect(
+    page
+      .getByRole("region", { name: "In pictures" })
+      .getByRole("img", { name: photos[0]!.en.alt }),
+  ).toBeAttached();
+});
+
 test("l'accueil présente les trois étapes pour nous rejoindre", async ({
   page,
 }) => {

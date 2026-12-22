@@ -40,9 +40,25 @@ const eventSchema = ({ image }: SchemaContext) =>
         .optional(),
       /** Lien vers le post Instagram d’origine (événements synchronisés). */
       permalink: z.url().optional(),
+      /**
+       * Autres photos, montrées en galerie sur la page de l’événement
+       * (`image` reste la photo principale).
+       */
+      photos: z
+        .array(
+          z.object({
+            image: image(),
+            alt: z.string().min(10),
+            en: z.object({ alt: z.string().min(10) }).optional(),
+          }),
+        )
+        .default([]),
     })
     .refine((e) => !e.image || (e.alt && (!e.en || e.en.alt)), {
       message: "Une image demande un texte alternatif (alt, et en.alt si en).",
+    })
+    .refine((e) => e.image || e.photos.length === 0, {
+      message: "Une galerie (photos) demande une photo principale (image).",
     });
 
 /** Événements saisis à la main. */

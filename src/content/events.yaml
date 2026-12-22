@@ -1,7 +1,8 @@
 # Événements de DZAÏR.
 # Pour ajouter un événement : copier un bloc, choisir un identifiant (id) unique,
 # déposer la photo dans src/assets/events/ et renseigner les champs.
-# - date : utiliser le premier jour du mois (seuls le mois et l’année sont affichés)
+# - date : utiliser le premier jour du mois (seuls le mois et l’année sont
+#   affichés ; un jour précis sert seulement à trier les événements du même mois)
 # - campus : EPFL | UNIL | Hors campus
 # - category : epfl-unil | networking | celebrations
 # - image : chemin relatif à ce fichier
@@ -9,6 +10,8 @@
 # - fit : contain (affiche, montrée en entier) | cover (photo, recadrée ; par défaut)
 # - en : version anglaise (facultative) : title, alt et, si le nom diffère en
 #   anglais, location. Sans elle, le site anglais affiche les textes français.
+# - photos : autres photos (facultatif), en galerie sur la page de l’événement :
+#   une liste de image, alt et en.alt
 
 # --- Événements EPFL / UNIL ---
 - id: chalets-avent-epfl-2026
@@ -24,6 +27,15 @@
   en:
     title: EPFL Advent chalets
     alt: Three association members smiling behind the counter of a wooden chalet decorated with Christmas garlands, with a large Algerian flag and menus of Algerian specialities pinned to the front.
+  photos:
+    - image: ../assets/events/chalets-avent-epfl-2026-2.jpg
+      alt: Six membres de l’association posant dans le chalet en bois, autour d’une table de cuisine avec poêles, casseroles et galettes.
+      en:
+        alt: Six association members posing inside the wooden chalet, around a cooking table with pans, pots and flatbreads.
+    - image: ../assets/events/chalets-avent-epfl-2026-3.jpg
+      alt: Des membres de l’association préparent à manger dans le chalet ; l’un remue une grande casserole, à côté d’une assiette de galettes.
+      en:
+        alt: Association members preparing food in the chalet; one stirs a large pot next to a plate of flatbreads.
 - id: semaine-associations-2025
   title: Semaine des associations 2025
   date: 2025-09-01
@@ -98,10 +110,24 @@
   category: networking
   image: ../assets/events/networking-alumni-2026.jpg
   fit: contain
+  permalink: https://www.instagram.com/p/DXkY28gDakI/
   alt: Affiche illustrée « Networking Event », le 23 avril 2026 à 19 h en salle ELA1, pour échanger avec des alumni et professeurs de l’EPFL et de l’ETH Zurich, suivi d’un apéro.
   en:
     title: Networking evening with EPFL and ETH Zurich alumni
     alt: "Illustrated “Networking Event” poster: 23 April 2026 at 7 pm in room ELA1, a chance to meet alumni and professors from EPFL and ETH Zurich, followed by drinks."
+  photos:
+    - image: ../assets/events/networking-alumni-2026-2.jpg
+      alt: Sept participants souriants posant devant un drapeau algérien accroché à un mur carrelé.
+      en:
+        alt: Seven smiling participants posing in front of an Algerian flag hung on a tiled wall.
+    - image: ../assets/events/networking-alumni-2026-3.jpg
+      alt: Une personne parle au pupitre d’un auditoire, devant le programme de la soirée projeté sur grand écran.
+      en:
+        alt: A person speaking at the lectern of a lecture hall, in front of the evening’s programme shown on a large screen.
+    - image: ../assets/events/networking-alumni-2026-4.jpg
+      alt: Le buffet de l’apéro, avec pâtisseries, dattes, chips et boissons, à côté d’un grand drapeau algérien.
+      en:
+        alt: The buffet, with pastries, dates, crisps and drinks, next to a large Algerian flag.
 
 - id: entraide-post-epfl-2025
   title: Soirée entraide Post-EPFL
@@ -156,6 +182,31 @@
     alt: "“APML x DZAIR Game Apéro” poster illustrated with playing cards, dice, tokens and a football."
 
 # --- Célébrations & Sorties ---
+- id: soiree-bowling-2026
+  title: Soirée bowling
+  # Jour de la publication Instagram (le jour exact et le nom de la salle n’y
+  # sont pas indiqués).
+  date: 2026-12-20
+  location: Salle de bowling
+  campus: Hors campus
+  category: celebrations
+  image: ../assets/events/soiree-bowling-2026.jpg
+  fit: cover
+  permalink: https://www.instagram.com/p/DhLm0bMDRcQ/
+  alt: Une dizaine de participants posant ensemble devant les pistes éclairées d’une salle de bowling, sous les écrans d’affichage.
+  en:
+    title: Bowling night
+    location: Bowling alley
+    alt: About ten participants posing together in front of the lit lanes of a bowling alley, below the overhead screens.
+  photos:
+    - image: ../assets/events/soiree-bowling-2026-2.jpg
+      alt: Deux joueurs de dos s’avancent vers les pistes, une boule orange et une boule rouge à la main, sous le regard d’un troisième participant.
+      en:
+        alt: Two players seen from behind step up to the lanes holding an orange and a red ball, while a third participant looks on.
+    - image: ../assets/events/soiree-bowling-2026-3.jpg
+      alt: Deux joueurs de dos sur les pistes aux lumières violettes, derrière un chariot rempli de boules colorées, pendant que d’autres participants les regardent.
+      en:
+        alt: Two players seen from behind on the purple-lit lanes, beyond a rack of colourful balls, while other participants watch.
 - id: randonnee-lauenensee-2026
   title: Randonnée au Lauenensee
   date: 2026-11-01
@@ -169,6 +220,19 @@
   en:
     title: Hike to Lauenensee
     alt: About twenty students in puffer jackets and beanies posing in a snowy meadow, in front of a misty fir forest.
+  photos:
+    - image: ../assets/events/randonnee-lauenensee-2026-2.jpg
+      alt: Le Lauenensee partiellement gelé, entouré de pentes enneigées et de forêts de sapins sous un ciel brumeux.
+      en:
+        alt: The partly frozen Lauenensee, surrounded by snowy slopes and fir forests under a misty sky.
+    - image: ../assets/events/randonnee-lauenensee-2026-3.jpg
+      alt: Les randonneurs avancent par petits groupes sur un chemin de gravier entre des prés enneigés et des chalets.
+      en:
+        alt: Hikers walking in small groups along a gravel path between snowy meadows and chalets.
+    - image: ../assets/events/randonnee-lauenensee-2026-4.jpg
+      alt: Une dizaine de participants attablés autour de boissons chaudes dans un restaurant aux murs en bois.
+      en:
+        alt: About ten participants sitting around a table with hot drinks in a wood-panelled restaurant.
 - id: randonnee-lac-de-taney-2026
   title: Randonnée au lac de Taney
   date: 2026-05-01
@@ -177,10 +241,28 @@
   category: celebrations
   image: ../assets/events/randonnee-lac-de-taney-2026.jpg
   fit: cover
+  permalink: https://www.instagram.com/p/DX6XB7KDd_d/
   alt: Groupe d’étudiants posant au bord du lac de Taney, entouré de montagnes et de forêts sous un ciel ensoleillé.
   en:
     title: Hike to Lac de Taney
     alt: Group of students posing on the shore of Lac de Taney, surrounded by mountains and forests under a sunny sky.
+  photos:
+    - image: ../assets/events/randonnee-lac-de-taney-2026-2.jpg
+      alt: Les eaux vertes du lac de Taney au pied d’un sommet rocheux encore tacheté de neige, avec une rive de rochers à droite.
+      en:
+        alt: The green waters of Lac de Taney below a rocky peak still dotted with snow, with a rocky shore on the right.
+    - image: ../assets/events/randonnee-lac-de-taney-2026-3.jpg
+      alt: Un groupe d’une dizaine d’étudiants posant au soleil dans la vallée, devant des arbres et des montagnes verdoyantes.
+      en:
+        alt: A group of about ten students posing in the sun in the valley, in front of trees and green mountains.
+    - image: ../assets/events/randonnee-lac-de-taney-2026-4.jpg
+      alt: Six étudiants autour d’une fontaine en pierre, devant une maison orange aux volets bruns.
+      en:
+        alt: Six students around a stone fountain, in front of an orange house with brown shutters.
+    - image: ../assets/events/randonnee-lac-de-taney-2026-5.jpg
+      alt: Vue sur le lac de Taney depuis une rive herbeuse bordée de sapins, face à un sommet rocheux.
+      en:
+        alt: View of Lac de Taney from a grassy shore lined with fir trees, facing a rocky peak.
 
 - id: randonnee-bretaye-2026
   title: Randonnée à Bretaye

@@ -1,11 +1,13 @@
 ---
-import { getImage, Picture } from "astro:assets";
+import { Picture } from "astro:assets";
 import { localizeEvent, useTranslations, type Lang } from "../i18n/utils";
 import { eventPath, type EventEntry } from "../lib/events";
+import { coverSizes } from "../lib/images";
 import { url } from "../lib/url";
 import { formatMonth, isoMonth, titleHtml } from "../lib/site";
 import EventPlaceholder from "./EventPlaceholder.astro";
 import Icon from "./Icon.astro";
+import LightboxLink from "./LightboxLink.astro";
 
 /** Default `sizes`, matching the 1→2→3→4 column grid of the events page. */
 const GRID_SIZES =
@@ -30,42 +32,35 @@ const {
   showCategory = false,
 } = Astro.props;
 const t = useTranslations(lang);
-const { date, image, category, fit } = event.data;
+const { date, image, category, fit, photos } = event.data;
 const { title, location, alt } = localizeEvent(event, lang);
 const when = formatMonth(date, lang);
-
-// Larger rendition opened by the lightbox (or directly, without JS).
-const full = image
-  ? await getImage({
-      src: image,
-      width: Math.min(1400, image.width),
-      format: "webp",
-    })
-  : undefined;
 ---
 
 <article
   class="event-card card group flex h-full flex-col overflow-hidden"
   data-category={category}
 >
-  {image && full && alt ? (
-    <a
-      href={full.src}
+  {image && alt ? (
+    <LightboxLink
+      image={image}
+      alt={alt}
+      caption={`${title} — ${when} · ${location}`}
+      label={t.events.enlarge(title)}
       class="event-media relative block overflow-hidden"
       data-fit={fit}
-      data-lightbox
-      data-astro-reload
-      data-lightbox-alt={alt}
-      data-lightbox-caption={`${title} — ${when} · ${location}`}
     >
-      <span class="sr-only">{t.events.enlarge(title)}</span>
       <Picture
         src={image}
         alt={alt}
         formats={["avif"]}
         fallbackFormat="webp"
-        widths={[320, 480, 640, 800]}
-        sizes={sizes}
+        widths={[320, 480, 640, 800, 1120]}
+        sizes={
+          fit === "cover"
+            ? coverSizes(sizes, image.width / image.height, 4 / 5)
+            : sizes
+        }
         loading={eager ? "eager" : "lazy"}
         fetchpriority={eager ? "high" : "auto"}
         class:list={[
@@ -80,7 +75,7 @@ const full = image
       >
         <Icon name="zoom" size={20} />
       </span>
-    </a>
+    </LightboxLink>
   ) : (
     <div class="event-media" transition:name={`event-${event.id}`}>
       <EventPlaceholder
@@ -114,6 +109,12 @@ const full = image
         <Icon name="map-pin" size={16} />
         {location}
       </span>
+      {photos.length > 0 && (
+        <span class="inline-flex items-center gap-1.5">
+          <Icon name="images" size={16} />
+          {t.events.photoCount(photos.length + 1)}
+        </span>
+      )}
     </p>
   </div>
 </article>

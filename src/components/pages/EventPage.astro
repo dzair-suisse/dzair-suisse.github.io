@@ -2,6 +2,8 @@
 import { getImage, Picture } from "astro:assets";
 import EventPlaceholder from "../EventPlaceholder.astro";
 import Icon from "../Icon.astro";
+import Lightbox from "../Lightbox.astro";
+import LightboxLink from "../LightboxLink.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { CONTENT_LANG } from "../../i18n/routes";
 import {
@@ -11,6 +13,7 @@ import {
 } from "../../i18n/utils";
 import type { EventPageProps } from "../../lib/event-pages";
 import { eventPath } from "../../lib/events";
+import { coverSizes } from "../../lib/images";
 import { SITE, formatMonth, isoMonth, titleHtml } from "../../lib/site";
 import { absoluteUrl, url } from "../../lib/url";
 
@@ -18,7 +21,7 @@ type Props = EventPageProps;
 
 const { lang, event, newer, older } = Astro.props;
 const t = useTranslations(lang);
-const { date, image, category, campus, fit, permalink } = event.data;
+const { date, image, category, campus, fit, permalink, photos } = event.data;
 const { title, location, alt } = localizeEvent(event, lang);
 const when = formatMonth(date, lang);
 // « EPFL » as both place and campus would say the same thing twice.
@@ -27,6 +30,11 @@ const path = eventPath(event.id, lang);
 const eventsUrl = url(localizedPath("evenements/", lang));
 const categoryUrl = `${eventsUrl}?categorie=${category}`;
 const description = t.event.description(title, when, location);
+const caption = `${title} — ${when} · ${location}`;
+const gallery = photos.map((photo) => ({
+  image: photo.image,
+  alt: (lang === "en" && photo.en?.alt) || photo.alt,
+}));
 
 // Social preview (WhatsApp, LinkedIn…): the event photo itself, as JPEG;
 // the site image for events without a photo.
@@ -133,23 +141,39 @@ const breadcrumbLd = {
     </nav>
 
     <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14">
-      <figure class="event-photo card overflow-hidden p-0" data-fit={fit}>
+      <figure
+        class="event-photo card overflow-hidden p-0"
+        data-fit={fit}
+        style={
+          image && fit === "cover"
+            ? `--ratio: ${image.width} / ${image.height}`
+            : undefined
+        }
+      >
         {image && alt ? (
-          <Picture
-            src={image}
+          <LightboxLink
+            image={image}
             alt={alt}
-            formats={["avif"]}
-            fallbackFormat="webp"
-            widths={[480, 720, 960, 1280]}
-            sizes="(min-width: 64rem) 38rem, 92vw"
-            loading="eager"
-            fetchpriority="high"
-            class:list={[
-              "size-full",
-              fit === "contain" ? "object-contain" : "object-cover",
-            ]}
-            transition:name={`event-${event.id}`}
-          />
+            caption={caption}
+            label={t.events.enlarge(title)}
+            class="photo-link"
+          >
+            <Picture
+              src={image}
+              alt={alt}
+              formats={["avif"]}
+              fallbackFormat="webp"
+              widths={[480, 720, 960, 1280]}
+              sizes="(min-width: 64rem) 38rem, 92vw"
+              loading="eager"
+              fetchpriority="high"
+              class:list={[
+                "size-full",
+                fit === "contain" ? "object-contain" : "object-cover",
+              ]}
+              transition:name={`event-${event.id}`}
+            />
+          </LightboxLink>
         ) : (
           <div class="size-full" transition:name={`event-${event.id}`}>
             <EventPlaceholder
@@ -233,6 +257,45 @@ const breadcrumbLd = {
       </div>
     </div>
 
+    {gallery.length > 0 && (
+      <section class="mt-16" aria-labelledby="gallery-title">
+        <h2
+          id="gallery-title"
+          class="text-ink mb-6 text-2xl font-semibold md:text-3xl"
+        >
+          {t.event.gallery}
+        </h2>
+        <ul class="gallery">
+          {gallery.map((photo) => (
+            <li class="card overflow-hidden p-0">
+              <LightboxLink
+                image={photo.image}
+                alt={photo.alt}
+                caption={caption}
+                label={t.events.enlarge(title)}
+                class="photo-link"
+              >
+                <Picture
+                  src={photo.image}
+                  alt={photo.alt}
+                  formats={["avif"]}
+                  fallbackFormat="webp"
+                  widths={[320, 480, 720, 960]}
+                  sizes={coverSizes(
+                    "(min-width: 72rem) 34rem, (min-width: 40rem) 46vw, 92vw",
+                    photo.image.width / photo.image.height,
+                    4 / 3,
+                  )}
+                  loading="lazy"
+                  class="size-full object-cover"
+                />
+              </LightboxLink>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <nav
       aria-label={t.event.neighbours}
       class="border-line mt-16 grid gap-4 border-t pt-10 sm:grid-cols-2"
@@ -266,6 +329,7 @@ const breadcrumbLd = {
       </a>
     </p>
   </article>
+  <Lightbox lang={lang} />
 </BaseLayout>
 
 <style>
@@ -278,14 +342,45 @@ const breadcrumbLd = {
     color: var(--primary);
   }
 
+  /* Photos keep their own shape (--ratio, set inline): nobody is cropped out. */
   .event-photo {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: var(--ratio, 4 / 5);
     max-block-size: 80dvh;
     inline-size: 100%;
     background: var(--surface-2);
   }
   .event-photo[data-fit="contain"] {
     background: color-mix(in oklch, var(--sage) 14%, var(--bg-soft));
+  }
+
+  /* The whole photo is clickable; the focus ring stays inside the frame. */
+  .event-page :global(.photo-link) {
+    display: block;
+    block-size: 100%;
+    cursor: zoom-in;
+  }
+  .event-page :global(.photo-link:focus-visible) {
+    outline-offset: -3px;
+  }
+
+  /* Phones: two columns, the first photo alone on its row if their number is odd. */
+  .gallery {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery > li {
+    aspect-ratio: 4 / 3;
+  }
+  @media (width < 40rem) {
+    .gallery > li:first-child:nth-last-child(odd) {
+      grid-column: span 2;
+    }
+  }
+  @media (width >= 40rem) {
+    .gallery {
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    }
   }
 
   .event-facts {

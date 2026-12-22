@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CATEGORIES } from "../../src/lib/categories";
+import { coverSizes } from "../../src/lib/images";
 import { SITE, formatMonth, isoMonth, titleHtml } from "../../src/lib/site";
 import { SITE_ORIGIN } from "../../src/lib/origin";
 import { absoluteUrl, stripBase, url } from "../../src/lib/url";
@@ -39,6 +40,21 @@ describe("titleHtml", () => {
     expect(titleHtml(`<b>"A" & 'B'</b>`)).toBe(
       "&lt;b&gt;&quot;A&quot; &amp; &#39;B&#39;&lt;/b&gt;",
     );
+  });
+});
+
+describe("coverSizes", () => {
+  const sizes = "(min-width: 40rem) 20rem, 90vw";
+
+  it("enlarges the sizes of a photo wider than its frame", () => {
+    expect(coverSizes(sizes, 2, 1)).toBe(
+      "(min-width: 40rem) calc(20rem * 2), calc(90vw * 2)",
+    );
+  });
+
+  it("leaves a photo as wide as its frame, or narrower, alone", () => {
+    expect(coverSizes(sizes, 0.8, 0.8)).toBe(sizes);
+    expect(coverSizes(sizes, 0.5, 0.8)).toBe(sizes);
   });
 });
 

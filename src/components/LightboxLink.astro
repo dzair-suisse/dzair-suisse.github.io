@@ -1,0 +1,47 @@
+---
+/**
+ * Link around a photo (slot) that opens its large rendition in the lightbox,
+ * or directly without JavaScript. The page must also render `<Lightbox>`.
+ */
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  /** Text under the photo in the lightbox. */
+  caption: string;
+  /** Hidden text read before the photo's own alt text. */
+  label: string;
+  class?: string;
+  "data-fit"?: "contain" | "cover";
+}
+
+const {
+  image,
+  alt,
+  caption,
+  label,
+  class: className,
+  "data-fit": fit,
+} = Astro.props;
+
+const full = await getImage({
+  src: image,
+  width: Math.min(1400, image.width),
+  format: "webp",
+});
+---
+
+<a
+  href={full.src}
+  class={className}
+  data-fit={fit}
+  data-lightbox
+  data-astro-reload
+  data-lightbox-alt={alt}
+  data-lightbox-caption={caption}
+>
+  <span class="sr-only">{label}</span>
+  <slot />
+</a>

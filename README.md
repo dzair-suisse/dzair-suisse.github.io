@@ -69,28 +69,46 @@ tests/                  tests Playwright
      alt: Description de la photo en français.
    ```
 
-3. `npm run check && npm run build` : le schéma refuse toute donnée invalide.
+3. Facultatif : d’autres photos, affichées en galerie sur la page de l’événement :
+
+   ```yaml
+   photos:
+     - image: ../assets/events/mon-evenement-2026-2.jpeg
+       alt: Description de la deuxième photo.
+       en:
+         alt: Description of the second photo.
+   ```
+
+4. `npm run check && npm run build` : le schéma refuse toute donnée invalide.
    Les événements sont triés du plus récent au plus ancien ; les trois plus récents apparaissent sur l’accueil.
 
 ## Version anglaise
 
-Le français reste à la racine (, ) ; l’anglais est servi sous et (i18n intégré d’Astro). Les deux langues partagent le même balisage : les fichiers de appellent / () avec ou .
+Le français reste à la racine (`/`, `/evenements/`) ; l’anglais est servi sous `/en/` et
+`/en/events/` (i18n intégré d’Astro). Les deux langues partagent le même balisage : les fichiers de
+`src/pages/` appellent les composants de `src/components/pages/` avec `lang="fr"` ou `lang="en"`.
 
-- **Textes de l’interface** : , un objet et un objet . L’objet anglais est typé
-  d’après le français : une clé oubliée fait échouer .
-- **URL** : (, segments traduits comme ⇄ ).
-  Chaque page déclare ses équivalents (), repris dans le plan du site.
-- **Sélecteur FR | EN** (en-tête et menu mobile) : garde et l’ancre, et mémorise le choix.
-  Seule l’accueil française renvoie vers si l’anglais a été choisi ; sans choix, un navigateur
-  dans l’autre langue voit seulement un bandeau discret (jamais de redirection automatique).
-- **404** : GitHub Pages ne sert qu’un , qui affiche donc les deux langues.
+- **Textes de l’interface** : `src/i18n/ui.ts`, un objet `fr` et un objet `en`. L’objet anglais est
+  typé d’après le français : une clé oubliée fait échouer `npm run check`.
+- **URL** : `src/i18n/routes.ts` (`localizedPath()`, segments traduits comme `evenements` ⇄ `events`).
+  Chaque page déclare ses équivalents (`hreflang`), repris dans le plan du site.
+- **Sélecteur FR | EN** (en-tête et menu mobile) : garde `?categorie=` et l’ancre, et mémorise le
+  choix. Seul l’accueil français renvoie vers `/en/` si l’anglais a été choisi ; sans choix, un
+  navigateur dans l’autre langue voit seulement un bandeau discret (jamais de redirection automatique).
+- **404** : GitHub Pages ne sert qu’un `404.html`, qui affiche donc les deux langues.
 
 ### Titre anglais d’un événement
 
-Ajouter un bloc à l’événement (dans ou ) :
+Ajouter un bloc `en` à l’événement (dans `events.yaml` ou `instagram-events.yaml`) :
 
-\
-Sans bloc , la version anglaise affiche le titre, le lieu et le texte alternatif français. Les
+```yaml
+en:
+  title: My event 2026
+  location: Bern # seulement si le lieu s’écrit autrement en anglais
+  alt: Description of the photo in English.
+```
+
+Sans bloc `en`, la version anglaise affiche le titre, le lieu et le texte alternatif français. Les
 événements importés depuis Instagram reçoivent automatiquement leur version anglaise.
 
 ## Import automatique depuis Instagram
