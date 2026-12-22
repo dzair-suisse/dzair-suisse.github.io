@@ -18,6 +18,7 @@ interface RawEvent {
   image?: unknown;
   alt?: unknown;
   en?: { title?: unknown; alt?: unknown };
+  photos?: { image?: unknown; alt?: unknown; en?: { alt?: unknown } }[];
 }
 
 const CONTENT = "src/content";
@@ -78,6 +79,19 @@ describe("events", () => {
       const alt = String(event.alt ?? "");
       expect(alt.length).toBeGreaterThanOrEqual(10);
       expect(alt.length).toBeLessThanOrEqual(400);
+    });
+
+    it.runIf(event.photos !== undefined)("has a complete gallery", () => {
+      const images = [event.image, ...event.photos!.map((p) => p.image)];
+      expect(new Set(images).size).toBe(images.length);
+      for (const photo of event.photos!) {
+        const image = path.join(CONTENT, String(photo.image));
+        expect(existsSync(image), image).toBe(true);
+        for (const alt of [photo.alt, photo.en?.alt]) {
+          expect(String(alt ?? "").length).toBeGreaterThanOrEqual(10);
+          expect(String(alt ?? "").length).toBeLessThanOrEqual(400);
+        }
+      }
     });
 
     it("has a complete English version when present (required by hand)", () => {

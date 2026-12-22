@@ -247,8 +247,10 @@ async function refreshToken(token: string): Promise<void> {
 async function main(): Promise<void> {
   const token = process.env.INSTAGRAM_ACCESS_TOKEN;
   if (!token) {
+    // `::warning::` shows on the GitHub Actions run page: a green run must not
+    // look as if posts had been imported.
     console.log(
-      "INSTAGRAM_ACCESS_TOKEN absent : synchronisation Instagram ignorée.",
+      "::warning::INSTAGRAM_ACCESS_TOKEN absent : synchronisation Instagram ignorée, aucun post importé (voir README, « Configuration »).",
     );
     return;
   }

@@ -29,8 +29,11 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # Instagram blocks automated requests: skip it instead of failing daily.
+          # Few requests at a time and long waits between retries: GitHub Pages
+          # answers 503 to bursts, which looked like broken photos.
           args: >-
-            --no-progress --max-retries 3 --accept 200,429
+            --no-progress --max-concurrency 8 --max-retries 5
+            --retry-wait-time 10 --accept 200,429
             --exclude 'instagram\.com'
             https://dzair-suisse.github.io/
             https://dzair-suisse.github.io/evenements/

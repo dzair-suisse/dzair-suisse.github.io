@@ -52,9 +52,10 @@ Free address `https://dzair-suisse.github.io`, set only in `src/lib/origin.ts`. 
 ## Site features (in place)
 
 - Home: key figures computed from the event files, three-step « Rejoindre », photo ribbon, discreet zellige (eight-point stars, inspired by the 14th-century Zianid zellige of Tlemcen; the Casbah of Algiers is painted faience, not zellige — never call the pattern « Casbah »).
-- One page per event (`src/pages/evenements/[id].astro`, `src/pages/en/events/[id].astro`, `src/components/pages/EventPage.astro`): Event JSON-LD, event photo as social preview, share button, newer/older links.
+- One page per event (`src/pages/evenements/[id].astro`, `src/pages/en/events/[id].astro`, `src/components/pages/EventPage.astro`): Event JSON-LD, event photo as social preview, share button, newer/older links, photo gallery (`photos:` in the event files) opened in the shared lightbox (`LightboxLink.astro`).
 - The user wants a professional, restrained look: no flashy effects.
 
 ## Pending
 
+- Manual: the Instagram sync has never imported anything, because the secrets `INSTAGRAM_ACCESS_TOKEN` and `ANTHROPIC_API_KEY` are not set (README, « Configuration »). Until then, check @dzair_suisse by hand for new posts.
 - Manual: GitHub → Settings → Branches → block force-pushes on `main` (do not require PRs: the Instagram sync pushes to `main`).
