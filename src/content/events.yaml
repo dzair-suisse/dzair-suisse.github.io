@@ -184,10 +184,9 @@
 # --- Célébrations & Sorties ---
 - id: soiree-bowling-2026
   title: Soirée bowling
-  # Jour de la publication Instagram (le jour exact et le nom de la salle n’y
-  # sont pas indiqués).
+  # Jour de la publication Instagram, qui n’indique pas le jour exact.
   date: 2026-12-20
-  location: Salle de bowling
+  location: Bowling de Vidy, Lausanne
   campus: Hors campus
   category: celebrations
   image: ../assets/events/soiree-bowling-2026.jpg
@@ -196,7 +195,6 @@
   alt: Une dizaine de participants posant ensemble devant les pistes éclairées d’une salle de bowling, sous les écrans d’affichage.
   en:
     title: Bowling night
-    location: Bowling alley
     alt: About ten participants posing together in front of the lit lanes of a bowling alley, below the overhead screens.
   photos:
     - image: ../assets/events/soiree-bowling-2026-2.jpg
